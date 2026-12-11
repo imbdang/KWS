@@ -164,7 +164,7 @@ def train_epoch(state, epoch, sp, loaders, device):
     print(f"epoch {epoch} xong, dev loss {dev_loss(model, dev_dl, sp, state.step, device):.4f}", flush=True)
 
 
-def save(state, epoch, sampler):
+def save(state, epoch):
     save_checkpoint(
         filename=PATHS.exp / f"epoch-{epoch}.pt",
         model=state.model,
@@ -173,7 +173,6 @@ def save(state, epoch, sampler):
         optimizer=state.optimizer,
         scheduler=state.scheduler,
         scaler=state.scaler,
-        sampler=sampler,
     )
 
 
@@ -222,7 +221,7 @@ def main():
         fix_random_seed(TRAIN.seed + epoch - 1)
         train_dl.sampler.set_epoch(epoch - 1)
         train_epoch(state, epoch, sp, (train_dl, dev_dl), device)
-        save(state, epoch, train_dl.sampler)
+        save(state, epoch)
     print("train xong", flush=True)
 
 
